@@ -71,3 +71,5 @@ Durante a exploração da API/FTP da ANS, foi identificado que os dados trimestr
 
 Dessa forma, a lógica de identificação dos períodos foi adaptada para extrair o ano e o trimestre a partir do nome dos arquivos, selecionando automaticamente o ano mais recente que possuía dados disponíveis.
 
+- Implementação do download automático dos arquivos ZIP referentes aos últimos três trimestres disponíveis, com resolução dinâmica de caminhos para compatibilidade entre sistemas operacionais.
+

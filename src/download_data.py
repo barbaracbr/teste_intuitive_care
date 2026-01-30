@@ -6,11 +6,15 @@ Responsável por:
 - Identificar os últimos trimestres disponíveis
 - Baixar arquivos ZIP de demonstrações contábeis
 """
-
+from pathlib import Path
 import os
 import re
 import requests
 from bs4 import BeautifulSoup
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_RAW_DIR = PROJECT_ROOT / "data" / "raw"
+
 
 
 BASE_URL = "https://dadosabertos.ans.gov.br/FTP/PDA/demonstracoes_contabeis/"
@@ -65,6 +69,29 @@ def get_available_quarters(year):
 
     return sorted(set(quarters))
 
+def download_zip(year, quarter):
+    """
+    Baixa um arquivo ZIP de um determinado ano e trimestre.
+    """
+    filename = f"{year}_{quarter}_trimestre.zip"
+    output_path = DATA_RAW_DIR / filename
+
+    # garante que o diretório existe
+    DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    print(f"Baixando: {filename}")
+
+    response = requests.get(f"{BASE_URL}{year}/{filename}", stream=True, timeout=60)
+    response.raise_for_status()
+
+    with open(output_path, "wb") as f:
+        for chunk in response.iter_content(chunk_size=8192):
+            if chunk:
+                f.write(chunk)
+
+    print(f"Salvo em: {output_path}")
+
+
 
 if __name__ == "__main__":
     create_raw_data_dir()
@@ -84,5 +111,12 @@ if __name__ == "__main__":
 
     print(f"Ano selecionado para análise: {selected_year}")
     print(f"Trimestres disponíveis em {selected_year}: {selected_quarters}")
+
+    # seleciona os últimos 3 trimestres
+    last_three_quarters = selected_quarters[-3:]
+    print(f"Últimos 3 trimestres selecionados: {last_three_quarters}")
+
+    for quarter in last_three_quarters:
+        download_zip(selected_year, quarter)
 
 
