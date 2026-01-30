@@ -63,3 +63,11 @@ teste_intuitive_care/
 * Separação do código em múltiplos scripts para garantir clareza e responsabilidade única.
 * Verificação da existência de diretórios antes da criação, garantindo compatibilidade com ambientes Windows.
 
+### Identificação dos períodos disponíveis
+
+Durante a exploração da API/FTP da ANS, foi identificado que os dados trimestrais não são organizados em subdiretórios, mas disponibilizados diretamente como arquivos ZIP no formato:
+
+{ano}_{trimestre}_trimestre.zip
+
+Dessa forma, a lógica de identificação dos períodos foi adaptada para extrair o ano e o trimestre a partir do nome dos arquivos, selecionando automaticamente o ano mais recente que possuía dados disponíveis.
+
