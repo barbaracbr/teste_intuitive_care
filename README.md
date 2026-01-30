@@ -1,6 +1,65 @@
+# Teste Técnico – Intuitive Care
+
+Este projeto foi desenvolvido como parte do **teste técnico para a vaga de estágio** na Intuitive Care, com foco em integração com APIs públicas, tratamento de dados reais, validação, enriquecimento e análise.
+
+O objetivo principal do projeto é demonstrar **capacidade de resolução de problemas práticos**, organização de código, tomada de decisões técnicas (trade-offs) e documentação clara.
+
+---
+
 ## Setup do Ambiente
 
-- Python 3.x
-- Ambiente virtual criado com venv
-- Dependências instaladas via requirements.txt
-- Ambiente testado em Windows (Git Bash)
+* **Python**: versão 3.x
+* **Sistema operacional**: Windows (Git Bash)
+* **Ambiente virtual**: venv
+* **Gerenciamento de dependências**: requirements.txt
+
+### Ambiente virtual
+
+Foi criado um ambiente virtual utilizando `venv` para isolar as dependências do projeto.
+
+```bash
+python -m venv venv
+source venv/Scripts/activate
+```
+
+### Dependências
+
+As dependências do projeto são gerenciadas via `requirements.txt`.
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Estrutura do Projeto
+
+```text
+teste_intuitive_care/
+│
+├── data/
+│   ├── raw/        # Dados brutos baixados da API
+│   ├── processed/  # Dados tratados e normalizados
+│   └── output/     # Arquivos finais gerados
+│
+├── src/
+│   ├── download_data.py   # Acesso à API da ANS e download dos dados
+│   ├── extract_files.py   # Extração dos arquivos ZIP
+│   ├── process_files.py   # Normalização e consolidação dos dados
+│   ├── validate_data.py   # Validação e limpeza dos dados
+│   ├── enrich_data.py     # Enriquecimento com dados cadastrais
+│   └── aggregate_data.py  # Agregações e cálculos estatísticos
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+---
+
+## Decisões Técnicas
+
+* Utilização de **Python** devido ao ecossistema robusto para manipulação de dados.
+* Separação do código em múltiplos scripts para garantir clareza e responsabilidade única.
+* Verificação da existência de diretórios antes da criação, garantindo compatibilidade com ambientes Windows.
+
