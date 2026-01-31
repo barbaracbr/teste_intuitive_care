@@ -73,3 +73,13 @@ Dessa forma, a lógica de identificação dos períodos foi adaptada para extrai
 
 - Implementação do download automático dos arquivos ZIP referentes aos últimos três trimestres disponíveis, com resolução dinâmica de caminhos para compatibilidade entre sistemas operacionais.
 
+- Extração automática dos arquivos ZIP baixados, separando dados brutos (`data/raw`) dos dados processados (`data/processed`).
+
+### Processamento dos dados contábeis
+
+Os arquivos CSV extraídos das demonstrações contábeis da ANS foram processados e consolidados em um único arquivo.  
+Nessa etapa, foram utilizados os campos `REG_ANS`, `DESCRICAO` e `VL_SALDO_FINAL`, que representam, respectivamente, a operadora, a descrição da conta contábil e o valor final do período.
+
+O processamento resultou no arquivo `consolidado_contabil.csv`, contendo dados normalizados de múltiplos trimestres, com a inclusão das informações de ano e trimestre extraídas do nome dos arquivos.
+
+
