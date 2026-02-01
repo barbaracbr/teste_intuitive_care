@@ -17,11 +17,21 @@ OUTPUT_FILE = PROJECT_ROOT / "data" / "output" / "agregado_operadora_uf.csv"
 def aggregate_data():
     df = pd.read_csv(INPUT_FILE)
 
-    agg = df.groupby(["operadora_id", "uf"]).agg(
-        total_valor=("valor", "sum"),
-        media_valor=("valor", "mean"),
-        desvio_padrao=("valor", "std")
-    ).reset_index()
+    
+    df["uf"] = df["uf"].fillna("DESCONHECIDA")
+
+    agg = (
+        df.groupby(["operadora_id", "uf"])
+        .agg(
+            total_valor=("valor", "sum"),
+            media_valor=("valor", "mean"),
+            desvio_padrao=("valor", "std"),
+        )
+        .reset_index()
+    )
+
+    
+    agg = agg.sort_values(by="total_valor", ascending=False)
 
     agg.to_csv(OUTPUT_FILE, index=False)
 

@@ -110,3 +110,5 @@ Para o escopo deste teste, optou-se por:
 - Preservar registros duplicados ou valores zerados conforme disponibilizados pela fonte oficial  
 
 Essa abordagem prioriza a fidelidade aos dados originais e evita inferências não documentadas.
+
+O enriquecimento foi realizado utilizando o cadastro atual de operadoras ativas, o que resultou em ausência de correspondência para dados históricos.
