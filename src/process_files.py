@@ -22,10 +22,14 @@ def extract_year_quarter_from_filename(filename):
     Extrai ano e trimestre do nome do arquivo.
     Exemplo: 2T2010.csv
     """
-    match = re.search(r"(\\d)T(\\d{4})", filename)
+    match = re.search(r"(\d)T(\d{4})", filename)
     if match:
-        return match.group(2), match.group(1)
+        trimestre = int(match.group(1))
+        ano = int(match.group(2))
+        return ano, trimestre
+
     return None, None
+
 
 
 def load_and_normalize_csv(file_path):

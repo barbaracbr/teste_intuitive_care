@@ -82,4 +82,31 @@ Nessa etapa, foram utilizados os campos `REG_ANS`, `DESCRICAO` e `VL_SALDO_FINAL
 
 O processamento resultou no arquivo `consolidado_contabil.csv`, contendo dados normalizados de múltiplos trimestres, com a inclusão das informações de ano e trimestre extraídas do nome dos arquivos.
 
+### Escopo dos dados processados
 
+Durante a análise dos arquivos disponibilizados pela ANS para o período selecionado (2010), foi identificado que os dados históricos não apresentam uma separação explícita de “Despesas com Eventos/Sinistros”. Os arquivos disponíveis correspondem a demonstrações contábeis consolidadas, contendo informações de contas e saldos finais.
+
+Dessa forma, optou-se por processar os dados contábeis conforme fornecidos pela fonte oficial, documentando essa decisão técnica e preservando a integridade das informações originais.
+
+### Estrutura do arquivo consolidado
+
+O arquivo final gerado (`consolidado_contabil_validado.csv`) contém as seguintes colunas:
+
+- `operadora_id` (REG_ANS): identificador oficial da operadora na ANS  
+- `descricao_conta`: descrição da conta contábil  
+- `valor`: valor monetário do saldo final  
+- `ano`: ano de referência  
+- `trimestre`: trimestre de referência  
+
+Os arquivos originais não disponibilizam CNPJ ou Razão Social das operadoras. O campo `REG_ANS` foi utilizado como identificador principal, mantendo a possibilidade de enriquecimento futuro com dados cadastrais externos.
+
+### Tratamento de inconsistências
+
+Lidar com dados públicos reais envolve a presença de inconsistências, como valores zerados, descrições duplicadas de contas e variações de formatação.  
+Para o escopo deste teste, optou-se por:
+
+- Converter e validar valores monetários no formato brasileiro  
+- Remover apenas registros sem valor válido  
+- Preservar registros duplicados ou valores zerados conforme disponibilizados pela fonte oficial  
+
+Essa abordagem prioriza a fidelidade aos dados originais e evita inferências não documentadas.
