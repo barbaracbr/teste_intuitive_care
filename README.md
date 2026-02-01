@@ -34,7 +34,6 @@ pip install -r requirements.txt
 
 ## Estrutura do Projeto
 
-```text
 teste_intuitive_care/
 │
 ├── data/
@@ -53,17 +52,12 @@ teste_intuitive_care/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-```
 
 ---
 
 ## Decisões Técnicas
 
-* Utilização de **Python** devido ao ecossistema robusto para manipulação de dados.
-* Separação do código em múltiplos scripts para garantir clareza e responsabilidade única.
-* Verificação da existência de diretórios antes da criação, garantindo compatibilidade com ambientes Windows.
-
-### Identificação dos períodos disponíveis
+Identificação dos períodos disponíveis
 
 Durante a exploração da API/FTP da ANS, foi identificado que os dados trimestrais não são organizados em subdiretórios, mas disponibilizados diretamente como arquivos ZIP no formato:
 
@@ -71,44 +65,85 @@ Durante a exploração da API/FTP da ANS, foi identificado que os dados trimestr
 
 Dessa forma, a lógica de identificação dos períodos foi adaptada para extrair o ano e o trimestre a partir do nome dos arquivos, selecionando automaticamente o ano mais recente que possuía dados disponíveis.
 
-- Implementação do download automático dos arquivos ZIP referentes aos últimos três trimestres disponíveis, com resolução dinâmica de caminhos para compatibilidade entre sistemas operacionais.
+Foram implementadas as seguintes etapas:
 
-- Extração automática dos arquivos ZIP baixados, separando dados brutos (`data/raw`) dos dados processados (`data/processed`).
+Download automático dos arquivos ZIP referentes aos últimos três trimestres disponíveis
+
+Resolução dinâmica de caminhos para compatibilidade entre sistemas operacionais
+
+Extração automática dos arquivos ZIP, separando dados brutos (data/raw) dos dados processados (data/processed)
 
 ### Processamento dos dados contábeis
 
-Os arquivos CSV extraídos das demonstrações contábeis da ANS foram processados e consolidados em um único arquivo.  
-Nessa etapa, foram utilizados os campos `REG_ANS`, `DESCRICAO` e `VL_SALDO_FINAL`, que representam, respectivamente, a operadora, a descrição da conta contábil e o valor final do período.
+Os arquivos CSV extraídos das demonstrações contábeis da ANS foram processados e consolidados em um único arquivo.
 
-O processamento resultou no arquivo `consolidado_contabil.csv`, contendo dados normalizados de múltiplos trimestres, com a inclusão das informações de ano e trimestre extraídas do nome dos arquivos.
+Foram utilizados os campos REG_ANS, DESCRICAO e VL_SALDO_FINAL, que representam, respectivamente, a operadora, a descrição da conta contábil e o valor final do período.
+
+O processamento resultou no arquivo consolidado_contabil.csv, contendo dados normalizados de múltiplos trimestres, com a inclusão das informações de ano e trimestre extraídas do nome dos arquivos.
 
 ### Escopo dos dados processados
 
-Durante a análise dos arquivos disponibilizados pela ANS para o período selecionado (2010), foi identificado que os dados históricos não apresentam uma separação explícita de “Despesas com Eventos/Sinistros”. Os arquivos disponíveis correspondem a demonstrações contábeis consolidadas, contendo informações de contas e saldos finais.
+Durante a análise dos arquivos disponibilizados pela ANS para o período selecionado (2010), foi identificado que os dados históricos não apresentam uma separação explícita de Despesas com Eventos/Sinistros. Os arquivos disponíveis correspondem a demonstrações contábeis consolidadas, contendo informações de contas e saldos finais.
 
 Dessa forma, optou-se por processar os dados contábeis conforme fornecidos pela fonte oficial, documentando essa decisão técnica e preservando a integridade das informações originais.
 
-### Estrutura do arquivo consolidado
+### Validação e estrutura do arquivo consolidado
 
-O arquivo final gerado (`consolidado_contabil_validado.csv`) contém as seguintes colunas:
+Após a consolidação, os dados passaram por uma etapa de validação e limpeza, resultando no arquivo consolidado_contabil_validado.csv, com a seguinte estrutura:
 
-- `operadora_id` (REG_ANS): identificador oficial da operadora na ANS  
-- `descricao_conta`: descrição da conta contábil  
-- `valor`: valor monetário do saldo final  
-- `ano`: ano de referência  
-- `trimestre`: trimestre de referência  
+operadora_id (REG_ANS): identificador oficial da operadora na ANS
 
-Os arquivos originais não disponibilizam CNPJ ou Razão Social das operadoras. O campo `REG_ANS` foi utilizado como identificador principal, mantendo a possibilidade de enriquecimento futuro com dados cadastrais externos.
+descricao_conta: descrição da conta contábil
+
+valor: valor monetário do saldo final
+
+ano: ano de referência
+
+trimestre: trimestre de referência
+
+Os arquivos originais não disponibilizam CNPJ ou Razão Social das operadoras. O campo REG_ANS foi utilizado como identificador principal, mantendo a possibilidade de enriquecimento futuro com dados cadastrais externos.
 
 ### Tratamento de inconsistências
 
-Lidar com dados públicos reais envolve a presença de inconsistências, como valores zerados, descrições duplicadas de contas e variações de formatação.  
+Dados públicos reais apresentam inconsistências, como valores zerados, descrições duplicadas de contas e variações de formatação.
+
 Para o escopo deste teste, optou-se por:
 
-- Converter e validar valores monetários no formato brasileiro  
-- Remover apenas registros sem valor válido  
-- Preservar registros duplicados ou valores zerados conforme disponibilizados pela fonte oficial  
+Conversão e validação de valores monetários no formato brasileiro
+
+Remoção apenas de registros sem valor válido
+
+Preservação de registros duplicados ou valores zerados conforme disponibilizados pela fonte oficial
 
 Essa abordagem prioriza a fidelidade aos dados originais e evita inferências não documentadas.
 
-O enriquecimento foi realizado utilizando o cadastro atual de operadoras ativas, o que resultou em ausência de correspondência para dados históricos.
+### Enriquecimento de dados e tratamento de falhas
+
+O enriquecimento foi realizado utilizando o cadastro atual de operadoras de planos de saúde ativas disponibilizado pela ANS.
+
+O cruzamento foi feito utilizando o identificador REG_ANS, por se tratar do registro oficial da operadora na ANS. Devido à defasagem temporal entre os dados contábeis históricos (2010) e o cadastro atual de operadoras ativas, não foram encontradas correspondências válidas para os registros analisados.
+
+Esse comportamento é esperado e foi mantido para demonstrar o tratamento de falhas de correspondência sem comprometer a integridade do pipeline.
+
+### Agregação dos dados
+
+Após o enriquecimento, foi realizada a agregação dos dados, com cálculo de:
+
+Valor total
+
+Média
+
+Desvio padrão
+
+A agregação foi realizada por operadora e UF. Para permitir a agregação mesmo na ausência de UF, valores ausentes foram tratados como DESCONHECIDA.
+
+O resultado foi ordenado pelo valor total em ordem decrescente e salvo no arquivo:
+despesas_agregadas.csv
+
+### Considerações Finais
+
+Este projeto buscou refletir um cenário real de ingestão, tratamento e análise de dados públicos, lidando com inconsistências, variações de estrutura e limitações inerentes às fontes oficiais.
+
+As decisões técnicas foram tomadas de forma consciente e documentadas ao longo do projeto, priorizando clareza, reprodutibilidade e integridade dos dados.
+
+

@@ -11,7 +11,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INPUT_FILE = PROJECT_ROOT / "data" / "output" / "consolidado_contabil_enriquecido.csv"
-OUTPUT_FILE = PROJECT_ROOT / "data" / "output" / "agregado_operadora_uf.csv"
+OUTPUT_FILE = PROJECT_ROOT / "data" / "output" / "despesas_agregadas.csv"
 
 
 def aggregate_data():
