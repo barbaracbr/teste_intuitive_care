@@ -76,7 +76,7 @@ def download_zip(year, quarter):
     filename = f"{year}_{quarter}_trimestre.zip"
     output_path = DATA_RAW_DIR / filename
 
-    # garante que o diretório existe
+    # garante que o diretório exista
     DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"Baixando: {filename}")

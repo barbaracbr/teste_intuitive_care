@@ -41,10 +41,8 @@ def enrich_data():
     if not col_ans:
         raise ValueError("Coluna de registro da ANS não identificada no cadastro")
 
-    # renomeia para bater com o consolidado
     cadastro = cadastro.rename(columns={col_ans: "operadora_id"})
 
-    # garante colunas opcionais
     colunas = ["operadora_id"]
 
     if "modalidade" in cadastro.columns:
@@ -55,11 +53,9 @@ def enrich_data():
 
     cadastro = cadastro[colunas]
 
-    # conversões seguras
     cadastro["operadora_id"] = pd.to_numeric(cadastro["operadora_id"], errors="coerce")
     df["operadora_id"] = pd.to_numeric(df["operadora_id"], errors="coerce")
 
-    # merge tolerante
     df_enriched = df.merge(
         cadastro,
         on="operadora_id",
